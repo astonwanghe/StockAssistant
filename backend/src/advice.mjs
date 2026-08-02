@@ -67,6 +67,15 @@ export function extractOutputText(response) {
   return null;
 }
 
+export function extractChatCompletionText(response) {
+  const content = response?.choices?.[0]?.message?.content;
+  if (typeof content === "string" && content.length > 0) return content;
+  if (Array.isArray(content)) {
+    return content.map((item) => typeof item?.text === "string" ? item.text : "").join("") || null;
+  }
+  return null;
+}
+
 export function buildInstructions() {
   return [
     "You analyze one A-share security for a private decision-support application.",

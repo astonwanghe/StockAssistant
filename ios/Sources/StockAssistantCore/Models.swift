@@ -67,7 +67,7 @@ public struct MarketSnapshot: Identifiable, Codable, Hashable, Sendable {
 
 public struct Position: Identifiable, Codable, Hashable, Sendable {
     public let symbol: String
-    public let name: String
+    public var name: String
     public var quantity: Int
     public var averageCost: Double
     public var id: String { symbol }

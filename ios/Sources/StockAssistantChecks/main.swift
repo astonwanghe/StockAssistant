@@ -15,4 +15,13 @@ precondition(volatile.action == .reviewReduce, "高波动必须请求复核")
 let positive = engine.evaluate(snapshot: fixture(freshness: .delayed, trend: 70, change: 1, volatility: 20))
 precondition(positive.action == .watch && positive.summary.contains("复核"), "正向趋势只能产生可复核的关注信号")
 
-print("StockAssistantChecks passed: 3 recommendation safety checks")
+do {
+    _ = try await UnconfiguredMarketProvider().snapshots(for: ["SPX"])
+    preconditionFailure("未配置行情网关时不得返回演示报价")
+} catch ProviderError.marketGatewayNotConfigured {
+    // Expected: an unconfigured app must not fabricate market data.
+} catch {
+    preconditionFailure("未配置行情网关返回了错误类型：\(error)")
+}
+
+print("StockAssistantChecks passed: 4 recommendation safety checks")

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { extractOutputText, validateAdvice, validateAdviceRequest } from "../src/advice.mjs";
+import { extractChatCompletionText, extractOutputText, validateAdvice, validateAdviceRequest } from "../src/advice.mjs";
 
 const market = { lastPrice: 6.2, freshness: "delayed", evidence: [{ title: "趋势", source: "测试" }], news: [] };
 
@@ -17,4 +17,8 @@ test("requires risks and valid quantities in model output", () => {
 
 test("extracts output text from Responses API output", () => {
   assert.equal(extractOutputText({ output: [{ content: [{ type: "output_text", text: "{}" }] }] }), "{}");
+});
+
+test("extracts JSON text from DeepSeek chat completion output", () => {
+  assert.equal(extractChatCompletionText({ choices: [{ message: { content: "{}" } }] }), "{}");
 });
