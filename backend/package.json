@@ -1,0 +1,10 @@
+{
+  "name": "stock-assistant-backend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "NODE_USE_ENV_PROXY=1 node --env-file=.env src/server.mjs",
+    "test": "node --test"
+  }
+}
